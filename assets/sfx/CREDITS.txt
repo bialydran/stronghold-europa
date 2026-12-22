@@ -1,0 +1,18 @@
+All sound effects in assets/sfx/ are CC0 1.0 Universal (Public Domain) recordings
+sourced from OpenGameArt.org:
+
+- hit_0..3.ogg: 10 Impact/Shield Blocks (opengameart.org/content/10-impactshield-blocks)
+- smash_0..2.ogg, overhead_0.ogg: 100 CC0 SFX (opengameart.org/content/100-cc0-sfx)
+- cleave_0..1.wav, sweep_0.wav: Battle Sound Effects (opengameart.org/content/battle-sound-effects)
+- cleave_2.wav, sweep_1.wav, vault_0..1.wav, dash_0..1.wav: Swishes Sound Pack (opengameart.org/content/swishes-sound-pack)
+- overhead_1.ogg, fall_1..2.ogg, build_0..2.ogg: 75 CC0 Breaking, Falling, Hit SFX (opengameart.org/content/75-cc0-breaking-falling-hit-sfx)
+- sunder_0.mp3: Chunky Explosion (opengameart.org/content/chunky-explosion)
+- sunder_1.ogg: Muffled Distant Explosion (opengameart.org/content/muffled-distant-explosion)
+- quake_0.ogg: Earthquake and Open Sesame (opengameart.org/content/earthquake-and-open-sesame)
+- quake_1.ogg, fall_0.ogg: Cave-in (opengameart.org/content/cave-in)
+- roar_0..2.ogg, lock_0..1.ogg: 80 CC0 RPG SFX (opengameart.org/content/80-cc0-rpg-sfx)
+- brace_0..1.ogg: 20 Sword Sound Effects (opengameart.org/content/20-sword-sound-effects-attacks-and-clashes)
+- brace_2.wav: Blacksmith's Hammer (opengameart.org/content/blacksmiths-hammer)
+- ready_0.ogg, click_0..1.ogg, loot_0.ogg: UI Sound Effects (opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications)
+- loot_1.ogg: Pleasing Bell Sound Effect (opengameart.org/content/pleasing-bell-sound-effect)
+- wave_0.ogg: Their Coming - Generic Horn Sound (opengameart.org/content/their-coming-generic-horn-sound)

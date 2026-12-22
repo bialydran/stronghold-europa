@@ -1,7 +1,7 @@
 ﻿extends Node3D
 
 # Procedural pooled VFX (cube shrapnel, magic rings, floating damage numbers)
-# and cached multi-variant 44.1 kHz stereo SFX for Stronghold Europa.
+# and cached CC0 recorded SFX with round-robin variants for Stronghold Europa.
 # Usage: attach to a Node3D in the scene tree (ideally at world origin) and call:
 #   fx.burst(pos, color, count, force)
 #   fx.ring(pos, color, radius)
@@ -27,25 +27,25 @@ const SFX_KEYS: Array[String] = [
 	"cleave", "sweep", "overhead", "sunder", "roar", "vault", "quake", "brace", "lock", "ready"
 ]
 
-const SFX_VARIANTS := {
-	"hit": 3,
-	"smash": 3,
-	"cleave": 3,
-	"sweep": 3,
-	"dash": 2,
-	"loot": 2,
-	"wave": 2,
-	"fall": 2,
-	"build": 2,
-	"click": 2,
-	"overhead": 2,
-	"sunder": 2,
-	"roar": 2,
-	"vault": 2,
-	"quake": 2,
-	"brace": 2,
-	"lock": 2,
-	"ready": 2,
+const SFX_FILES := {
+	"hit": ["hit_0.ogg", "hit_1.ogg", "hit_2.ogg", "hit_3.ogg"],
+	"smash": ["smash_0.ogg", "smash_1.ogg", "smash_2.ogg"],
+	"cleave": ["cleave_0.wav", "cleave_1.wav", "cleave_2.wav"],
+	"sweep": ["sweep_0.wav", "sweep_1.wav"],
+	"overhead": ["overhead_0.ogg", "overhead_1.ogg"],
+	"sunder": ["sunder_0.mp3", "sunder_1.ogg"],
+	"quake": ["quake_0.ogg", "quake_1.ogg"],
+	"roar": ["roar_0.ogg", "roar_1.ogg", "roar_2.ogg"],
+	"vault": ["vault_0.wav", "vault_1.wav"],
+	"dash": ["dash_0.wav", "dash_1.wav"],
+	"brace": ["brace_0.ogg", "brace_1.ogg", "brace_2.wav"],
+	"lock": ["lock_0.ogg", "lock_1.ogg"],
+	"ready": ["ready_0.ogg"],
+	"fall": ["fall_0.ogg", "fall_1.ogg", "fall_2.ogg"],
+	"build": ["build_0.ogg", "build_1.ogg", "build_2.ogg"],
+	"click": ["click_0.ogg", "click_1.ogg"],
+	"loot": ["loot_0.ogg", "loot_1.ogg"],
+	"wave": ["wave_0.ogg"],
 }
 
 @export var ground_y: float = 0.0
@@ -282,12 +282,16 @@ func _warm_sfx_cache() -> void:
 
 func _load_sfx_variants(key: String) -> Array[AudioStream]:
 	var streams: Array[AudioStream] = []
-	var count := int(SFX_VARIANTS.get(key, 1))
-	for i in count:
-		var path := "res://assets/sfx/%s_%d.wav" % [key, i]
+	var files: Array = SFX_FILES.get(key, [])
+	for fname in files:
+		var path := "res://assets/sfx/%s" % str(fname)
 		if ResourceLoader.exists(path):
 			var res := load(path) as AudioStream
 			if res != null:
+				if res is AudioStreamOggVorbis:
+					(res as AudioStreamOggVorbis).loop = false
+				elif res is AudioStreamMP3:
+					(res as AudioStreamMP3).loop = false
 				streams.append(res)
 	return streams
 
@@ -568,39 +572,39 @@ func _pick_audio_player_idx() -> int:
 func _key_volume_offset(key: String) -> float:
 	match key:
 		"smash":
-			return 1.2
-		"wave":
-			return 1.8
-		"click":
-			return -2.5
-		"dash":
-			return -1.5
-		"loot":
-			return 0.0
-		"build":
-			return 0.4
-		"fall":
-			return 0.8
-		"cleave":
-			return 0.2
-		"sweep":
-			return 0.4
-		"overhead":
-			return 1.6
-		"sunder":
-			return 1.8
-		"roar":
-			return 1.0
-		"vault":
-			return 0.2
-		"quake":
 			return 1.5
-		"brace":
-			return 0.6
-		"lock":
-			return -0.2
-		"ready":
+		"wave":
+			return -1.5
+		"click":
+			return -4.5
+		"dash":
+			return -2.0
+		"loot":
+			return -1.5
+		"build":
 			return 0.5
+		"fall":
+			return 0.5
+		"cleave":
+			return -0.5
+		"sweep":
+			return 0.0
+		"overhead":
+			return 1.5
+		"sunder":
+			return 1.0
+		"roar":
+			return 1.5
+		"vault":
+			return -1.0
+		"quake":
+			return 1.0
+		"brace":
+			return 0.0
+		"lock":
+			return -1.0
+		"ready":
+			return -1.0
 		_:
 			return 0.0
 
